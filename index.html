@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="SKYLINE - پیش‌بینی زنده آب‌وهوا برای شهرهای ایران">
+  <title>SKYLINE | هواشناسی زنده</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SKYLINE">
+      <span class="brand-symbol">S</span>
+      <span class="brand-name">SKY<span>LINE</span><small>WEATHER INTELLIGENCE</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="live-indicator"><i></i> داده‌های زنده</span>
+      <button class="round-btn" id="unitToggle" type="button" aria-label="تغییر واحد دما">°C</button>
+      <button class="round-btn location-btn" id="locationBtn" type="button" aria-label="استفاده از موقعیت من" title="موقعیت مکانی من">⌖</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">WEATHER, REIMAGINED</p>
+        <h1>آسمان را <span>دقیق‌تر</span> ببین.</h1>
+        <p class="intro-subtitle">پیش‌بینی آب‌وهوا، با جزئیاتی که به آن نیاز داری.</p>
+      </div>
+      <form class="search-wrap" id="searchForm" autocomplete="off">
+        <span class="search-icon">⌕</span>
+        <input id="cityInput" type="search" placeholder="نام شهر ایران را جست‌وجو کن..." aria-label="جست‌وجوی شهر" minlength="2">
+        <button type="submit">جست‌وجو</button>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="نتایج شهرها"></div>
+      </form>
+    </section>
+
+    <section class="popular-row">
+      <span>شهرهای پرجست‌وجو</span>
+      <div class="city-chips" id="cityChips">
+        <button type="button" data-city="Tehran">تهران</button>
+        <button type="button" data-city="Shiraz">شیراز</button>
+        <button type="button" data-city="Isfahan">اصفهان</button>
+        <button type="button" data-city="Mashhad">مشهد</button>
+        <button type="button" data-city="Tabriz">تبریز</button>
+        <button type="button" data-city="Bandar Abbas">بندرعباس</button>
+      </div>
+    </section>
+
+    <div class="feedback-row">
+      <span id="statusText">در حال دریافت اطلاعات هواشناسی...</span>
+      <span id="updatedAt"></span>
+    </div>
+
+    <section class="dashboard-grid">
+      <article class="panel current-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="overline">وضعیت فعلی</span>
+            <h2 id="cityName">تهران</h2>
+            <p class="muted" id="dateText">—</p>
+          </div>
+          <span class="live-tag">LIVE</span>
+        </div>
+
+        <div class="current-content">
+          <div class="temperature-block">
+            <div class="temperature"><span id="temperature">--</span><sup id="degree">°C</sup></div>
+            <div class="weather-description" id="condition">در حال بارگذاری...</div>
+            <div class="feels-like">احساس می‌شود <b id="feelsLike">--°</b></div>
+          </div>
+          <div class="weather-scene" id="weatherScene" data-weather="cloudy" aria-hidden="true">
+            <div class="scene-halo"></div>
+            <div class="scene-sun"></div>
+            <div class="cloud cloud-back"><i></i><i></i><i></i></div>
+            <div class="cloud cloud-front"><i></i><i></i><i></i></div>
+            <div class="rain-drops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="snowflakes"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
+            <div class="sun-rays"></div>
+          </div>
+        </div>
+
+        <div class="weather-stats">
+          <div class="stat"><span class="stat-icon">◉</span><div><small>رطوبت</small><b id="humidity">--%</b></div></div>
+          <div class="stat"><span class="stat-icon">➤</span><div><small>سرعت باد</small><b id="wind">-- km/h</b></div></div>
+          <div class="stat"><span class="stat-icon">⌁</span><div><small>فشار هوا</small><b id="pressure">-- hPa</b></div></div>
+          <div class="stat"><span class="stat-icon">☀</span><div><small>شاخص UV</small><b id="uv">--</b></div></div>
+        </div>
+      </article>
+
+      <article class="panel side-panel">
+        <div class="panel-heading"><div><span class="overline">چشم‌انداز امروز</span><h3>خلاصه روز</h3></div><span class="panel-mark">01</span></div>
+        <div class="summary-list">
+          <div><span>بیشترین دما</span><b id="maxTemp">--°</b></div>
+          <div><span>کمترین دما</span><b id="minTemp">--°</b></div>
+          <div><span>احتمال بارش</span><b id="rainChance">--%</b></div>
+          <div><span>طلوع خورشید</span><b id="sunrise">--:--</b></div>
+          <div><span>غروب خورشید</span><b id="sunset">--:--</b></div>
+        </div>
+        <div class="summary-foot"><span class="pulse-dot"></span> پیش‌بینی به‌روز می‌شود</div>
+      </article>
+    </section>
+
+    <section class="panel forecast-panel">
+      <div class="section-heading">
+        <div><span class="overline">NEXT 24 HOURS</span><h3>پیش‌بینی ساعتی</h3></div>
+        <span class="section-note">تغییرات دما در طول روز</span>
+      </div>
+      <div class="hourly-list" id="hourlyList">
+        <div class="loading-state">در حال دریافت پیش‌بینی ساعتی...</div>
+      </div>
+      <div class="chart-wrap"><canvas id="temperatureChart" aria-label="نمودار تغییرات دما"></canvas></div>
+    </section>
+
+    <section class="panel weekly-panel">
+      <div class="section-heading">
+        <div><span class="overline">7-DAY OUTLOOK</span><h3>پیش‌بینی هفتگی</h3></div>
+        <span class="section-note">نمای کلی وضعیت روزهای آینده</span>
+      </div>
+      <div class="weekly-list" id="weeklyList">
+        <div class="loading-state">در حال دریافت پیش‌بینی هفتگی...</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">SKY<span>LINE</span></div>
+      <p>طراحی و توسعه: <strong>mohammad kashtiaray</strong></p>
+      <p class="copyright">© 2026 SKYLINE. All rights reserved.</p>
+      <p class="data-credit">داده‌های مکان‌یابی و پیش‌بینی آب‌وهوا: Open-Meteo · GeoNames</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
